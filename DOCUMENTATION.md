@@ -426,7 +426,7 @@ Prototype object for per-user events data.
     * [.getAttachment(userId, eventId, fileId)](#module_UserEvents.getAttachment) ⇒ <code>Promise.&lt;ReadableStream&gt;</code>
     * [.deleteAttachment(userId, eventId, fileId)](#module_UserEvents.deleteAttachment) ⇒ [<code>Promise.&lt;AttachmentResponseItem&gt;</code>](#AttachmentResponseItem)
     * [.update(userId, eventData)](#module_UserEvents.update) ⇒ <code>Promise.&lt;boolean&gt;</code>
-    * [.delete(userId, eventId)](#module_UserEvents.delete) ⇒ <code>Promise.&lt;(Event\|EventDeletionItem)&gt;</code>
+    * [.delete(userId, originalEvent, [transaction])](#module_UserEvents.delete) ⇒ <code>Promise.&lt;void&gt;</code>
     * [.exportAll(userId)](#module_UserEvents.exportAll) ⇒ <code>Promise.&lt;AsyncIterable.&lt;Event&gt;&gt;</code>
     * [.importAll(userId, items)](#module_UserEvents.importAll) ⇒ <code>Promise.&lt;void&gt;</code>
     * [.clearAll(userId)](#module_UserEvents.clearAll) ⇒ <code>Promise.&lt;void&gt;</code>
@@ -577,20 +577,23 @@ Update the specified event with new data (the given event data replaces the orig
 
 <a name="module_UserEvents.delete"></a>
 
-### UserEvents.delete(userId, eventId) ⇒ <code>Promise.&lt;(Event\|EventDeletionItem)&gt;</code>
+### UserEvents.delete(userId, originalEvent, [transaction]) ⇒ <code>Promise.&lt;void&gt;</code>
+Delete the given event: what remains of it is a deletion item (its id and
+`deleted` time). Trashing an event is an `update`, not a deletion.
+
 **Kind**: static method of [<code>UserEvents</code>](#module_UserEvents)  
-**Returns**: <code>Promise.&lt;(Event\|EventDeletionItem)&gt;</code> - - The trashed Event  
+**Returns**: <code>Promise.&lt;void&gt;</code> - - The result is not used  
 **Throws**:
 
-- [<code>PryvDataStoreError</code>](#PryvDataStoreError) with id `item-already-exists`
 - [<code>PryvDataStoreError</code>](#PryvDataStoreError) with id `resource-is-readonly` if either storage or parent stream is read-only
 
 **See**: https://api.pryv.com/reference/#delete-event  
 
-| Param | Type |
-| --- | --- |
-| userId | [<code>identifier</code>](#identifier) | 
-| eventId | [<code>identifier</code>](#identifier) | 
+| Param | Type | Description |
+| --- | --- | --- |
+| userId | [<code>identifier</code>](#identifier) |  |
+| originalEvent | [<code>Event</code>](#Event) | The event as stored (in-store ids), not its id |
+| [transaction] | <code>\*</code> | The store transaction of the call, null or undefined without one |
 
 <a name="module_UserEvents.exportAll"></a>
 
@@ -637,7 +640,7 @@ Prototype object for per-user streams data.
 * [UserStreams](#module_UserStreams)
     * [.getOne(userId, query)](#module_UserStreams.getOne) ⇒ <code>Promise.&lt;(Stream\|null)&gt;</code>
     * [.get(userId, query)](#module_UserStreams.get) ⇒ <code>Promise.&lt;Array.&lt;Stream&gt;&gt;</code>
-    * [.getDeletions(userId, deletionsSince)](#module_UserStreams.getDeletions) ⇒ [<code>Promise.&lt;StreamDeletionItem&gt;</code>](#StreamDeletionItem)
+    * [.getDeletions(userId, query)](#module_UserStreams.getDeletions) ⇒ <code>Promise.&lt;Array.&lt;StreamDeletionItem&gt;&gt;</code>
     * [.create(userId, streamData)](#module_UserStreams.create) ⇒ [<code>Promise.&lt;Stream&gt;</code>](#Stream)
     * [.createDeleted(userId, streamData)](#module_UserStreams.createDeleted) ⇒ [<code>Promise.&lt;Stream&gt;</code>](#Stream)
     * [.update(userId, updateData)](#module_UserStreams.update) ⇒ [<code>Promise.&lt;Stream&gt;</code>](#Stream)
@@ -682,15 +685,16 @@ Query streams
 
 <a name="module_UserStreams.getDeletions"></a>
 
-### UserStreams.getDeletions(userId, deletionsSince) ⇒ [<code>Promise.&lt;StreamDeletionItem&gt;</code>](#StreamDeletionItem)
-Get a list of deleted ids since
+### UserStreams.getDeletions(userId, query) ⇒ <code>Promise.&lt;Array.&lt;StreamDeletionItem&gt;&gt;</code>
+Get the streams deleted since a given time
 
 **Kind**: static method of [<code>UserStreams</code>](#module_UserStreams)  
 
-| Param | Type |
-| --- | --- |
-| userId | [<code>identifier</code>](#identifier) | 
-| deletionsSince | [<code>timestamp</code>](#timestamp) | 
+| Param | Type | Description |
+| --- | --- | --- |
+| userId | [<code>identifier</code>](#identifier) |  |
+| query | <code>object</code> |  |
+| query.deletedSince | [<code>timestamp</code>](#timestamp) | Return the deletions made since this time |
 
 <a name="module_UserStreams.create"></a>
 
@@ -809,6 +813,13 @@ Identifier constants for data store errors.
 This program is free software; you can redistribute it and/or modify it
 under the terms of the 3-Clause BSD License
 SPDX-License-Identifier: BSD-3-Clause  
+<a name="PryvDataStoreError.brand"></a>
+
+### PryvDataStoreError.brand : <code>symbol</code>
+The mark (`Symbol.for('@pryv/datastore:error')`) set on every data store
+error: `err[PryvDataStoreError.brand] === true`.
+
+**Kind**: static property of [<code>PryvDataStoreError</code>](#PryvDataStoreError)  
 <a name="DataStore"></a>
 
 ## DataStore
@@ -847,6 +858,13 @@ Constructor for data store errors.
 | [data] | <code>\*</code> | <code></code> | 
 | [innerError] | <code>Error</code> | <code></code> | 
 
+<a name="PryvDataStoreError.brand"></a>
+
+### PryvDataStoreError.brand : <code>symbol</code>
+The mark (`Symbol.for('@pryv/datastore:error')`) set on every data store
+error: `err[PryvDataStoreError.brand] === true`.
+
+**Kind**: static property of [<code>PryvDataStoreError</code>](#PryvDataStoreError)  
 <a name="identifier"></a>
 
 ## identifier : <code>string</code>

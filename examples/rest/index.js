@@ -50,9 +50,9 @@ module.exports = ds.createDataStore({
     await this.delete(userId, '');
   },
 
-  async getUserStorageSize (userId) { // eslint-disable-line no-unused-vars
-    const result = await this.get(userId, '/storageSize');
-    return result || 0;
+  async getUserStorageInfos (userId) {
+    const result = await this.get(userId, '/storageInfos');
+    return result || {};
   },
 
   // handle error here

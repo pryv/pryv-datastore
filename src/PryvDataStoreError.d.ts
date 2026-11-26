@@ -16,8 +16,13 @@ declare class PryvDataStoreError {
      * @param {Error} [innerError]
      */
     constructor(id: string, message: string, data?: any, innerError?: Error);
+    message: string;
     id: string;
     data: any;
     innerError: Error;
     name: string;
 }
+declare namespace PryvDataStoreError {
+    export { BRAND as brand };
+}
+declare const BRAND: unique symbol;

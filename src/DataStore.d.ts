@@ -31,7 +31,9 @@ export type UserStreams = {
         excludedIds?: string[];
         includeTrashed?: boolean;
     }): Promise<any[]>;
-    getDeletions(userId: string, deletionsSince: number): Promise<import("./UserStreams").StreamDeletionItem>;
+    getDeletions(userId: string, query: {
+        deletedSince: number;
+    }): Promise<import("./UserStreams").StreamDeletionItem[]>;
     create(userId: string, streamData: any): Promise<any>;
     createDeleted(userId: string, streamData: any): Promise<any>;
     update(userId: string, updateData: any): Promise<any>;
@@ -65,7 +67,7 @@ export type UserEvents = {
     getAttachment(userId: string, eventId: string, fileId: string): Promise<ReadableStream<any>>;
     deleteAttachment(userId: string, eventId: string, fileId: string): Promise<any>;
     update(userId: string, eventData: any): Promise<boolean>;
-    delete(userId: string, eventId: string): Promise<any>;
+    delete(userId: string, originalEvent: any, transaction?: any): Promise<void>;
     exportAll(userId: string): Promise<AsyncIterable<any>>;
     importAll(userId: string, items: any[] | AsyncIterable<any>): Promise<void>;
     clearAll(userId: string): Promise<void>;

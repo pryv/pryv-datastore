@@ -163,14 +163,16 @@ const UserEvents = module.exports = {
   async update (userId, eventData) { throw errors.unsupportedOperation('events.replace'); },
 
   /**
+   * Delete the given event: what remains of it is a deletion item (its id and
+   * `deleted` time). Trashing an event is an `update`, not a deletion.
    * @see https://api.pryv.com/reference/#delete-event
    * @param {identifier} userId
-   * @param {identifier} eventId
-   * @throws {PryvDataStoreError} with id `item-already-exists`
+   * @param {Event} originalEvent The event as stored (in-store ids), not its id
+   * @param {*} [transaction] The store transaction of the call, null or undefined without one
    * @throws {PryvDataStoreError} with id `resource-is-readonly` if either storage or parent stream is read-only
-   * @returns {Promise<Event|EventDeletionItem>} - The trashed Event
+   * @returns {Promise<void>} - The result is not used
    */
-  async delete (userId, eventId) { throw errors.unsupportedOperation('events.delete'); },
+  async delete (userId, originalEvent, transaction) { throw errors.unsupportedOperation('events.delete'); },
 
   // -- Backup / Restore methods --
 

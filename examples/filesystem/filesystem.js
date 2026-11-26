@@ -21,14 +21,15 @@ const { idForSubPath, subPathForId } = require('./pathUtils');
  */
 module.exports = ds.createDataStore({
 
-  async init () {
+  async init (params) {
+    this.settings = params?.settings || {};
     this.streams = createFSUserStreams(this);
     this.events = createFSUserEvents(this);
     try {
       if (!this.settings.basePath) throw new Error('Null settings.basePath parameter');
       if (!fs.existsSync(this.settings.basePath)) throw new Error('Non existant path settings.basePath: ' + this.settings.basePath);
     } catch (err) {
-      throw ds.errors.invalidRequestStructure('Missing or invalid baseURL setting', this.settings.basePath, err);
+      throw ds.errors.invalidRequestStructure('Missing or invalid basePath setting', this.settings.basePath, err);
     }
     return this;
   },
@@ -79,7 +80,33 @@ module.exports = ds.createDataStore({
     return this.fullPathForSub(userId, subPath);
   },
 
-  async getUserStorageSize (userId) { // eslint-disable-line no-unused-vars
-    return 0;
+  /**
+   * The files of the user's directory: their number and their size, in bytes
+   * (`sizeKb` is the contract's name for a size in bytes).
+   * @param {string} userId
+   * @returns {Promise<object>} - a `UserStorageInfos`
+   */
+  async getUserStorageInfos (userId) {
+    const files = { count: 0, sizeKb: 0 };
+    async function walk (dir) {
+      let entries;
+      try {
+        entries = await fs.readdir(dir, { withFileTypes: true });
+      } catch (err) {
+        if (err.code === 'ENOENT') return; // nothing stored for this user yet
+        throw err;
+      }
+      for (const entry of entries) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          await walk(full);
+        } else if (entry.isFile()) {
+          files.count++;
+          files.sizeKb += (await fs.stat(full)).size;
+        }
+      }
+    }
+    await walk(this.fullPathForSub(userId));
+    return { files };
   }
 });

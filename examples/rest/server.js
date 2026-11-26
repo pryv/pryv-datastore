@@ -33,8 +33,8 @@ async function serve (ds, port, options) {
     return { OK: true };
   }));
 
-  router.get('/:userId/storageSize', aeh(async (req, res) => {
-    return await ds.getUserStorageSize(req.params.userId);
+  router.get('/:userId/storageInfos', aeh(async (req, res) => {
+    return await ds.getUserStorageInfos(req.params.userId);
   }));
 
   // ---------------------- streams ------------------ //

@@ -1,8 +1,9 @@
 /**
  * @license
- * Copyright (C) 2012–2023 Pryv https://pryv.com - All Rights Reserved
- * Unauthorized copying of this file, via any medium is strictly prohibited
- * Proprietary and confidential
+ * Copyright (C) 2021–2023 Pryv https://pryv.com - All Rights Reserved
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the 3-Clause BSD License
+ * SPDX-License-Identifier: BSD-3-Clause
  */
 
 const ds = require('../../src');
@@ -22,7 +23,8 @@ module.exports = ds.createDataStore({
 
   async deleteUser (userId) {}, // eslint-disable-line no-unused-vars
 
-  async getUserStorageSize (userId) { return 0; } // eslint-disable-line no-unused-vars
+  // Static data: nothing stored, nothing to report.
+  async getUserStorageInfos (userId) { return {}; } // eslint-disable-line no-unused-vars
 });
 
 function createUserStreams () {

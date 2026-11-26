@@ -23,7 +23,9 @@ export declare function createDataStore(implementation: any): {
             excludedIds?: string[];
             includeTrashed?: boolean;
         }): Promise<any[]>;
-        getDeletions(userId: string, deletionsSince: number): Promise<UserStreams.StreamDeletionItem>;
+        getDeletions(userId: string, query: {
+            deletedSince: number;
+        }): Promise<UserStreams.StreamDeletionItem[]>;
         create(userId: string, streamData: any): Promise<any>;
         createDeleted(userId: string, streamData: any): Promise<any>;
         update(userId: string, updateData: any): Promise<any>;
@@ -57,7 +59,7 @@ export declare function createDataStore(implementation: any): {
         getAttachment(userId: string, eventId: string, fileId: string): Promise<ReadableStream<any>>;
         deleteAttachment(userId: string, eventId: string, fileId: string): Promise<any>;
         update(userId: string, eventData: any): Promise<boolean>;
-        delete(userId: string, eventId: string): Promise<any>;
+        delete(userId: string, originalEvent: any, transaction?: any): Promise<void>;
         exportAll(userId: string): Promise<AsyncIterable<any>>;
         importAll(userId: string, items: any[] | AsyncIterable<any>): Promise<void>;
         clearAll(userId: string): Promise<void>;
@@ -84,7 +86,9 @@ export declare function createUserStreams(implementation: any): {
         excludedIds?: string[];
         includeTrashed?: boolean;
     }): Promise<any[]>;
-    getDeletions(userId: string, deletionsSince: number): Promise<UserStreams.StreamDeletionItem>;
+    getDeletions(userId: string, query: {
+        deletedSince: number;
+    }): Promise<UserStreams.StreamDeletionItem[]>;
     create(userId: string, streamData: any): Promise<any>;
     createDeleted(userId: string, streamData: any): Promise<any>;
     update(userId: string, updateData: any): Promise<any>;
@@ -123,7 +127,7 @@ export declare function createUserEvents(implementation: any): {
     getAttachment(userId: string, eventId: string, fileId: string): Promise<ReadableStream<any>>;
     deleteAttachment(userId: string, eventId: string, fileId: string): Promise<any>;
     update(userId: string, eventData: any): Promise<boolean>;
-    delete(userId: string, eventId: string): Promise<any>;
+    delete(userId: string, originalEvent: any, transaction?: any): Promise<void>;
     exportAll(userId: string): Promise<AsyncIterable<any>>;
     importAll(userId: string, items: any[] | AsyncIterable<any>): Promise<void>;
     clearAll(userId: string): Promise<void>;
