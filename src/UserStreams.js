@@ -60,12 +60,13 @@ const UserStreams = module.exports = {
   async get (userId, query) { throw errors.unsupportedOperation('streams.get'); },
 
   /**
-   * Get a list of deleted ids since
+   * Get the streams deleted since a given time
    * @param {identifier} userId
-   * @param {timestamp} deletionsSince
-   * @returns {Promise<StreamDeletionItem>}
+   * @param {object} query
+   * @param {timestamp} query.deletedSince Return the deletions made since this time
+   * @returns {Promise<StreamDeletionItem[]>}
    */
-  async getDeletions (userId, deletionsSince) { throw errors.unsupportedOperation('streams.getDeletions'); },
+  async getDeletions (userId, query) { throw errors.unsupportedOperation('streams.getDeletions'); },
 
   /**
    * @see https://api.pryv.com/reference/#create-stream

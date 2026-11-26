@@ -41,12 +41,15 @@ export declare function get(userId: string, query: {
     includeTrashed?: boolean;
 }): Promise<any[]>;
 /**
- * Get a list of deleted ids since
+ * Get the streams deleted since a given time
  * @param {identifier} userId
- * @param {timestamp} deletionsSince
- * @returns {Promise<StreamDeletionItem>}
+ * @param {object} query
+ * @param {timestamp} query.deletedSince Return the deletions made since this time
+ * @returns {Promise<StreamDeletionItem[]>}
  */
-export declare function getDeletions(userId: string, deletionsSince: number): Promise<StreamDeletionItem>;
+export declare function getDeletions(userId: string, query: {
+    deletedSince: number;
+}): Promise<StreamDeletionItem[]>;
 /**
  * @see https://api.pryv.com/reference/#create-stream
  * @param {identifier} userId

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Errors: a `PryvDataStoreError` now has its `message` (it was always empty) and a stack, and carries the mark
+  `Symbol.for('@pryv/datastore:error')` (also `PryvDataStoreError.brand`), the same in every copy of the package.
+  Pryv.io recognises a store's errors by it when the store resolves its own copy of `@pryv/datastore`, and keeps
+  their id (`unknown-resource`, ...) instead of answering `unexpected-error`.
+- Docs: `streams.getDeletions(userId, query)` receives `{ deletedSince }` and returns an array;
+  `events.delete(userId, originalEvent, transaction)` receives the stored event, not its id, and its result is not
+  used. This is what Pryv.io has been passing; the names and types now say so.
+- Examples: the `dummy`, `filesystem` and `rest` stores implement `getUserStorageInfos` (they defined the former
+  `getUserStorageSize`, so the storage-used computation of a core running one of them failed); the `rest` example's
+  route is `GET /{userId}/storageInfos` (was `/storageSize`). `filesystem` reads its settings from `init` (it read
+  `this.settings`, never set) and reports the number and size of the user's files. The `dummy` files carry the
+  repository's BSD-3-Clause header.
+
 - Docs: `UserStorageInfos` sizes (`totalSizeKb`, `streams.sizeKb`, `events.sizeKb`, `files.sizeKb`) are
   documented as BYTES, which is what Pryv.io stores report and expect. The field names are unchanged
   (no code or contract change).

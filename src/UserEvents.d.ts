@@ -153,14 +153,16 @@ export declare function deleteAttachment(userId: string, eventId: string, fileId
  */
 export declare function update(userId: string, eventData: any): Promise<boolean>;
 /**
+ * Delete the given event: what remains of it is a deletion item (its id and
+ * `deleted` time). Trashing an event is an `update`, not a deletion.
  * @see https://api.pryv.com/reference/#delete-event
  * @param {identifier} userId
- * @param {identifier} eventId
- * @throws {PryvDataStoreError} with id `item-already-exists`
+ * @param {Event} originalEvent The event as stored (in-store ids), not its id
+ * @param {*} [transaction] The store transaction of the call, null or undefined without one
  * @throws {PryvDataStoreError} with id `resource-is-readonly` if either storage or parent stream is read-only
- * @returns {Promise<Event|EventDeletionItem>} - The trashed Event
+ * @returns {Promise<void>} - The result is not used
  */
-declare function _delete(userId: string, eventId: string): Promise<any>;
+declare function _delete(userId: string, originalEvent: any, transaction?: any): Promise<void>;
 /**
  * Export all events for a user as clean application-level objects (no engine artifacts).
  * Includes trashed/deleted events.

@@ -91,18 +91,16 @@ Code: `components/mall/` in open-pryv.io (`src/index.ts` registration, `src/Mall
 | Method | What arrives |
 |---|---|
 | `streams.get(userId, query)` | `{ includeTrashed, childrenDepth, excludedIds }`, no `parentId`: it asks for the root. `excludedIds` is empty unless your streams object sets `hasFeatureGetParamsExcludedIds: true`; otherwise the core does the exclusion |
-| `streams.getDeletions(userId, query)` | an object, `{ deletedSince }`, not a bare timestamp |
-| `events.delete(userId, event)` | the **stored event object**, not its id |
-| `events.create` / `update` / `delete` / `deleteAttachment` | a transaction argument follows (null or undefined without one); `update` also gets an options object |
+| `events.create` / `update` / `deleteAttachment` | a transaction argument follows (null or undefined without one); `update` also gets an options object |
 | `events.updateWithMerge` | optional, undocumented: an atomic read-merge-write. Without it the core reads then updates |
 
 ## Pitfalls
 
-- **Error ids survive only with the core's copy of this package.** The core replaces the factories of `errors` with its own when it loads; a store that resolves another copy (its own `node_modules`) throws errors the core does not recognise, and clients get `unexpected-error` instead of, say, `unknown-resource`. Make the store resolve the core's `@pryv/datastore`, and check the error your client receives.
+- **Error ids and the copy of this package your store resolves.** The core replaces the factories of `errors` with its own when it loads. A store that resolves another copy (its own `node_modules`) throws this package's errors instead; they carry the mark `Symbol.for('@pryv/datastore:error')` (`PryvDataStoreError.brand`), by which Pryv.io keeps their id (`unknown-resource`, ...). A core older than that recognition answers them `unexpected-error`: there, make the store resolve the core's `@pryv/datastore`, and check the error your client receives.
 - **Never throw for "not found" in `getOne`**: return `null`.
 - **`getStreamed` must return a readable stream of events** (`Readable.from(events)` is enough for small sets).
 - **Methods run concurrently, in several processes.** Keep no per-user state in memory that another process must see.
-- **The examples are illustrations, not a base to ship.** `filesystem` and `rest` are marked in development, and the three still define the former `getUserStorageSize` instead of `getUserStorageInfos`. For a store kept working by tests, read `components/mall/test-helpers/dummyDataStore.ts` in open-pryv.io, or the built-in `storages/datastores/account/` and `components/audit/src/datastore/`.
+- **The examples are illustrations, not a base to ship.** `filesystem` and `rest` are marked in development. For a store kept working by tests, read `components/mall/test-helpers/dummyDataStore.ts` in open-pryv.io, or the built-in `storages/datastores/account/` and `components/audit/src/datastore/`.
 
 ## Testing a store
 
