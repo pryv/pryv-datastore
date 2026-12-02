@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
+
+All changes are additive: a store written against 1.0.0 or 1.1.0 keeps working.
 
 - Errors: a `PryvDataStoreError` now has its `message` (it was always empty) and a stack, and carries the mark
   `Symbol.for('@pryv/datastore:error')` (also `PryvDataStoreError.brand`), the same in every copy of the package.
