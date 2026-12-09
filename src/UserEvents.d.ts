@@ -63,28 +63,39 @@ export type AttachmentResponseItem = object;
  */
 export declare function getOne(userId: string, eventId: string): Promise<any>;
 /**
- * Get events for this user.
+ * Get events for this user, sorted by `time` (a number) in the requested
+ * direction: descending by default, ascending with `options.sortAscending`;
+ * `options.skip` and `options.limit` apply to that sorted sequence.
+ * Open-Pryv.io 2.0.0-rc.104 and later stream the result of `get` (sorted by
+ * `time` in the requested direction) for a store without its own
+ * `getStreamed`.
  * @param {identifier} userId
  * @param {EventsQuery} query Event query
- * @param {{skip, limit, sort}} options
+ * @param {{skip: number, limit: number, sortAscending: boolean}} options
  * @returns {Promise<Event[]>}
  */
 export declare function get(userId: string, query: EventsQuery, options: {
-    skip: any;
-    limit: any;
-    sort: any;
+    skip: number;
+    limit: number;
+    sortAscending: boolean;
 }): Promise<any[]>;
 /**
- * Get events as a stream for this user.
+ * Get events as a stream for this user, sorted by `time` (a number) in the
+ * requested direction: descending by default, ascending with
+ * `options.sortAscending`; `options.skip` and `options.limit` apply to that
+ * sorted sequence (Pryv.io merges the streams of several stores by time).
+ * Optional when `get` is implemented (Open-Pryv.io 2.0.0-rc.104 and later):
+ * the core then streams the result of `get`. Implement it for large result
+ * sets, so that they are not held in memory.
  * @param {identifier} userId
  * @param {EventsQuery} query Event query
- * @param {{skip, limit, sort}} options
+ * @param {{skip: number, limit: number, sortAscending: boolean}} options
  * @returns {Promise<ReadableStream<Event>>}
  */
 export declare function getStreamed(userId: string, query: EventsQuery, options: {
-    skip: any;
-    limit: any;
-    sort: any;
+    skip: number;
+    limit: number;
+    sortAscending: boolean;
 }): Promise<ReadableStream<any>>;
 /**
  * @param {identifier} userId

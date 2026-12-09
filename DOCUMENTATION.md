@@ -444,7 +444,12 @@ Prototype object for per-user events data.
 <a name="module_UserEvents.get"></a>
 
 ### UserEvents.get(userId, query, options) ⇒ <code>Promise.&lt;Array.&lt;Event&gt;&gt;</code>
-Get events for this user.
+Get events for this user, sorted by `time` (a number) in the requested
+direction: descending by default, ascending with `options.sortAscending`;
+`options.skip` and `options.limit` apply to that sorted sequence.
+Open-Pryv.io 2.0.0-rc.104 and later stream the result of `get` (sorted by
+`time` in the requested direction) for a store without its own
+`getStreamed`.
 
 **Kind**: static method of [<code>UserEvents</code>](#module_UserEvents)  
 
@@ -457,7 +462,13 @@ Get events for this user.
 <a name="module_UserEvents.getStreamed"></a>
 
 ### UserEvents.getStreamed(userId, query, options) ⇒ <code>Promise.&lt;ReadableStream.&lt;Event&gt;&gt;</code>
-Get events as a stream for this user.
+Get events as a stream for this user, sorted by `time` (a number) in the
+requested direction: descending by default, ascending with
+`options.sortAscending`; `options.skip` and `options.limit` apply to that
+sorted sequence (Pryv.io merges the streams of several stores by time).
+Optional when `get` is implemented (Open-Pryv.io 2.0.0-rc.104 and later):
+the core then streams the result of `get`. Implement it for large result
+sets, so that they are not held in memory.
 
 **Kind**: static method of [<code>UserEvents</code>](#module_UserEvents)  
 

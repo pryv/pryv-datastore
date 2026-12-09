@@ -74,19 +74,30 @@ const UserEvents = module.exports = {
   async getOne (userId, eventId) { throw errors.unsupportedOperation('events.getOne'); },
 
   /**
-   * Get events for this user.
+   * Get events for this user, sorted by `time` (a number) in the requested
+   * direction: descending by default, ascending with `options.sortAscending`;
+   * `options.skip` and `options.limit` apply to that sorted sequence.
+   * Open-Pryv.io 2.0.0-rc.104 and later stream the result of `get` (sorted by
+   * `time` in the requested direction) for a store without its own
+   * `getStreamed`.
    * @param {identifier} userId
    * @param {EventsQuery} query Event query
-   * @param {{skip, limit, sort}} options
+   * @param {{skip: number, limit: number, sortAscending: boolean}} options
    * @returns {Promise<Event[]>}
    */
   async get (userId, query, options) { throw errors.unsupportedOperation('events.get'); },
 
   /**
-   * Get events as a stream for this user.
+   * Get events as a stream for this user, sorted by `time` (a number) in the
+   * requested direction: descending by default, ascending with
+   * `options.sortAscending`; `options.skip` and `options.limit` apply to that
+   * sorted sequence (Pryv.io merges the streams of several stores by time).
+   * Optional when `get` is implemented (Open-Pryv.io 2.0.0-rc.104 and later):
+   * the core then streams the result of `get`. Implement it for large result
+   * sets, so that they are not held in memory.
    * @param {identifier} userId
    * @param {EventsQuery} query Event query
-   * @param {{skip, limit, sort}} options
+   * @param {{skip: number, limit: number, sortAscending: boolean}} options
    * @returns {Promise<ReadableStream<Event>>}
    */
   async getStreamed (userId, query, options) { throw errors.unsupportedOperation('events.getStreamed'); },

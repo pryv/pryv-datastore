@@ -51,6 +51,18 @@ To let Pryv.io access an external data store:
 
 For the details, see the [API documentation](DOCUMENTATION.md).
 
+#### Reading events: `get` and `getStreamed`, sorted by time
+
+- `events.get` and `events.getStreamed` return the events **sorted by `time`** (a number, Unix seconds) in the
+  requested direction: descending by default, ascending when `options.sortAscending` is `true`. `options.skip` and
+  `options.limit` apply to that sorted sequence. Pryv.io merges the events of several stores read in one call by
+  time, so a store answering out of order gives a merged list out of order.
+- **`getStreamed` is optional when `get` is implemented** (from Open-Pryv.io 2.0.0-rc.104): the core then calls
+  `get` with the same query and options and streams its result, sorted by `time` in the requested direction
+  (events of equal time keep the order `get` gave). Implement `getStreamed` for large result sets, so that they
+  are not held in memory. Likewise, a store implementing only `getStreamed` is read whole when the core needs an
+  array. Earlier cores read `events.get` calls through `getStreamed` only: implement both for them.
+
 ### Install it on your Pryv.io core machines
 
 1. Deploy your module in your chosen location on each core machine

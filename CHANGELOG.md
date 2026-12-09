@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Docs: `events.get` and `events.getStreamed` return the events sorted by `time` (a number) in the requested
+  direction (descending by default, ascending with `options.sortAscending`), `options.skip` and `options.limit`
+  applied to that sequence: Pryv.io merges the events of several stores read in one call by time. Their `options`
+  are typed `{ skip, limit, sortAscending }` (was `{ skip, limit, sort }`, a name the core never passed).
+- Docs: `events.getStreamed` is optional when `events.get` is implemented, from Open-Pryv.io 2.0.0-rc.104: the core
+  streams the result of `get`, sorted by `time`. Earlier cores read `events.get` calls through `getStreamed` only.
+
 ## 1.2.0
 
 All changes are additive: a store written against 1.0.0 or 1.1.0 keeps working.
