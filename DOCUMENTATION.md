@@ -820,7 +820,7 @@ Identifier constants for data store errors.
 
 ## PryvDataStoreError
 **Kind**: global constant  
-**License**: Copyright (C) 2021–2023 Pryv https://pryv.com - All Rights Reserved
+**License**: Copyright (C) 2021–2026 Pryv https://pryv.com - All Rights Reserved
 This program is free software; you can redistribute it and/or modify it
 under the terms of the 3-Clause BSD License
 SPDX-License-Identifier: BSD-3-Clause  
@@ -835,7 +835,7 @@ error: `err[PryvDataStoreError.brand] === true`.
 
 ## DataStore
 **Kind**: global constant  
-**License**: Copyright (C) 2021–2023 Pryv https://pryv.com - All Rights Reserved
+**License**: Copyright (C) 2021–2026 Pryv https://pryv.com - All Rights Reserved
 This program is free software; you can redistribute it and/or modify it
 under the terms of the 3-Clause BSD License
 SPDX-License-Identifier: BSD-3-Clause  
@@ -843,7 +843,7 @@ SPDX-License-Identifier: BSD-3-Clause
 
 ## errors
 **Kind**: global constant  
-**License**: Copyright (C) 2021–2023 Pryv https://pryv.com - All Rights Reserved
+**License**: Copyright (C) 2021–2026 Pryv https://pryv.com - All Rights Reserved
 This program is free software; you can redistribute it and/or modify it
 under the terms of the 3-Clause BSD License
 SPDX-License-Identifier: BSD-3-Clause  
@@ -851,7 +851,7 @@ SPDX-License-Identifier: BSD-3-Clause
 
 ## errors
 **Kind**: global constant  
-**License**: Copyright (C) 2021–2023 Pryv https://pryv.com - All Rights Reserved
+**License**: Copyright (C) 2021–2026 Pryv https://pryv.com - All Rights Reserved
 This program is free software; you can redistribute it and/or modify it
 under the terms of the 3-Clause BSD License
 SPDX-License-Identifier: BSD-3-Clause  
