@@ -8,6 +8,10 @@
   are typed `{ skip, limit, sortAscending }` (was `{ skip, limit, sort }`, a name the core never passed).
 - Docs: `events.getStreamed` is optional when `events.get` is implemented, from Open-Pryv.io 2.0.0-rc.104: the core
   streams the result of `get`, sorted by `time`. Earlier cores read `events.get` calls through `getStreamed` only.
+- Dev tooling only: root `overrides` pin `glob` to `^14.0.6` (per parent: `mocha`, `globby` under
+  `source-licenser`, `rimraf` under `eslint`, `file-set` under `jsdoc-to-markdown`) and `minimatch` 7.x to 11.0.9
+  to `^11.0.10`, closing the 14 moderate dev-only advisories on `glob` and `minimatch`. `npm audit`: 0. The lockfile
+  also moves `fast-glob` to 3.3.3, which `just doc` needs (it calls `globSync`). Nothing shipped changes.
 
 ## 1.2.0
 

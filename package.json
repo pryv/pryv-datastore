@@ -31,5 +31,20 @@
     "source-licenser": "^2.0.5",
     "superagent": "^8.0.9",
     "typescript": "^5.1.5"
+  },
+  "overrides": {
+    "mocha": {
+      "glob": "^14.0.6"
+    },
+    "globby": {
+      "glob": "^14.0.6"
+    },
+    "rimraf": {
+      "glob": "^14.0.6"
+    },
+    "file-set": {
+      "glob": "^14.0.6"
+    },
+    "minimatch@>=7.0.0 <11.0.10": "^11.0.10"
   }
 }
