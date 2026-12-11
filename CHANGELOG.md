@@ -12,6 +12,10 @@
   `source-licenser`, `rimraf` under `eslint`, `file-set` under `jsdoc-to-markdown`) and `minimatch` 7.x to 11.0.9
   to `^11.0.10`, closing the 14 moderate dev-only advisories on `glob` and `minimatch`. `npm audit`: 0. The lockfile
   also moves `fast-glob` to 3.3.3, which `just doc` needs (it calls `globSync`). Nothing shipped changes.
+- Dev tooling only: `just license` no longer adds `"private": true` to `package.json` (the licenser config forced
+  it, which would block `npm publish`). License headers, the LICENSE files and DOCUMENTATION.md now read 2021–2026;
+  the `dummy` example gets its LICENSE file, its `author` and `homepage`, and `examples/rest/server-dummy.js` its
+  missing header. Nothing in the API changes.
 
 ## 1.2.0
 
